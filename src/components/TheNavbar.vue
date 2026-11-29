@@ -1,108 +1,73 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
-import { Bars3Icon, XMarkIcon } from "@heroicons/vue/24/outline";
+import { Bars2Icon, XMarkIcon } from "@heroicons/vue/24/outline";
+import { onMounted, onUnmounted, ref, useTemplateRef } from "vue";
+import { profile } from "@/data/profile";
+import { t } from "@/i18n";
+import LanguageSwitch from "./LanguageSwitch.vue";
 import ThemeToggle from "./ThemeToggle.vue";
 
 const sections = [
-  { label: "About", hash: "#about" },
-  { label: "Skills", hash: "#skills" },
-  { label: "Projects", hash: "#projects" },
-  { label: "Experience", hash: "#experience" },
-  { label: "Education", hash: "#education" },
-  { label: "Contact", hash: "#contact" },
+  { label: t.nav.companies, id: "companies" },
+  { label: t.nav.engineering, id: "experience" },
+  { label: t.nav.skills, id: "skills" },
+  { label: t.nav.contact, id: "contact" },
 ];
 
-const mobileMenuOpen = ref(false);
+const open = ref(false);
+const menuButton = useTemplateRef("menuButton");
 
-function scrollTo(hash: string) {
-  mobileMenuOpen.value = false;
-  const el = document.querySelector(hash);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-    history.replaceState(null, "", hash);
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === "Escape" && open.value) {
+    open.value = false;
+    menuButton.value?.focus();
   }
 }
 
-function handleInitialHash() {
-  const hash = window.location.hash;
-  if (hash) {
-    setTimeout(() => {
-      const el = document.querySelector(hash);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  }
-}
-
-function handleKeydown(e: KeyboardEvent) {
-  if (e.key === "Escape") mobileMenuOpen.value = false;
-}
-
-onMounted(() => {
-  handleInitialHash();
-  document.addEventListener("keydown", handleKeydown);
-});
-
-onUnmounted(() => {
-  document.removeEventListener("keydown", handleKeydown);
-});
+onMounted(() => document.addEventListener("keydown", onKeydown));
+onUnmounted(() => document.removeEventListener("keydown", onKeydown));
 </script>
 
 <template>
-  <nav
-    class="fixed top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80"
-  >
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
-      <a
-        href="#about"
-        class="text-lg font-semibold text-slate-900 dark:text-white"
-        @click.prevent="scrollTo('#about')"
-      >
-        PB
-      </a>
+  <header class="sticky top-0 z-40 border-b border-line/70 bg-page/80 backdrop-blur-md">
+    <div class="wrap flex h-16 items-center justify-between gap-2">
+      <a href="#main" class="font-semibold tracking-tight whitespace-nowrap">{{ profile.name }}</a>
 
-      <!-- Desktop links -->
-      <div class="hidden items-center gap-6 md:flex">
-        <a
-          v-for="section in sections"
-          :key="section.hash"
-          :href="section.hash"
-          class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-          @click.prevent="scrollTo(section.hash)"
-        >
-          {{ section.label }}
-        </a>
-        <ThemeToggle />
-      </div>
+      <nav class="ml-auto hidden md:block" :aria-label="t.a11y.sections">
+        <ul class="flex gap-6 text-sm">
+          <li v-for="section in sections" :key="section.id">
+            <a :href="`#${section.id}`" class="block py-2 text-muted transition-colors hover:text-ink">
+              {{ section.label }}
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-      <!-- Mobile controls -->
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center md:ml-4">
+        <LanguageSwitch />
         <ThemeToggle />
         <button
+          ref="menuButton"
           type="button"
-          aria-label="Toggle menu"
-          class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="-mr-2 grid size-9 cursor-pointer sm:size-11 place-items-center md:hidden"
+          :aria-label="t.a11y.menu"
+          :aria-expanded="open"
+          aria-controls="mobile-menu"
+          @click="open = !open"
         >
-          <XMarkIcon v-if="mobileMenuOpen" class="h-5 w-5" />
-          <Bars3Icon v-else class="h-5 w-5" />
+          <XMarkIcon v-if="open" class="size-6" aria-hidden="true" />
+          <Bars2Icon v-else class="size-6" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div
-      v-if="mobileMenuOpen"
-      class="border-t border-slate-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-slate-950 md:hidden"
-    >
-      <a
-        v-for="section in sections"
-        :key="section.hash"
-        :href="section.hash"
-        class="block py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        @click.prevent="scrollTo(section.hash)"
-      >
-        {{ section.label }}
-      </a>
-    </div>
-  </nav>
+    <nav v-show="open" id="mobile-menu" class="md:hidden" :aria-label="t.a11y.sections">
+      <ul class="wrap border-t border-line py-3">
+        <li v-for="section in sections" :key="section.id">
+          <a :href="`#${section.id}`" class="block py-3 text-lg font-medium" @click="open = false">
+            {{ section.label }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 </template>

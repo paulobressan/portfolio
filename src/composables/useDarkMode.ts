@@ -1,36 +1,20 @@
 import { ref, watch } from "vue";
 
-const isDark = ref(false);
-let initialized = false;
+// The inline script in <head> has already set the class before first paint.
+// At build time there is no document, and the toggle renders its icon only after load.
+const isDark = ref(!import.meta.env.SSR && document.documentElement.classList.contains("dark"));
+
+if (!import.meta.env.SSR) {
+  watch(isDark, (dark) => {
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage blocked: the choice lasts for this visit only.
+    }
+  });
+}
 
 export function useDarkMode() {
-  if (!initialized) {
-    const saved = localStorage.getItem("theme");
-    if (saved) {
-      isDark.value = saved === "dark";
-    } else {
-      isDark.value = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    applyTheme();
-    initialized = true;
-  }
-
-  watch(isDark, () => {
-    applyTheme();
-    localStorage.setItem("theme", isDark.value ? "dark" : "light");
-  });
-
-  function applyTheme() {
-    if (isDark.value) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }
-
-  function toggleDark() {
-    isDark.value = !isDark.value;
-  }
-
-  return { isDark, toggleDark };
+  return { isDark, toggleDark: () => (isDark.value = !isDark.value) };
 }

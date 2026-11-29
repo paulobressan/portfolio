@@ -1,59 +1,58 @@
 <script setup lang="ts">
-import { EnvelopeIcon, PhoneIcon } from "@heroicons/vue/24/outline";
+import { CheckIcon, DocumentDuplicateIcon } from "@heroicons/vue/20/solid";
+import { ref } from "vue";
 import { profile } from "@/data/profile";
+import { t } from "@/i18n";
+
+const copied = ref(false);
+let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** Set at build time, so the prerendered page and the browser agree. */
+const BUILD_YEAR = __BUILD_YEAR__;
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(profile.email);
+    copied.value = true;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => (copied.value = false), 2500);
+  } catch {
+    // Clipboard blocked: the address is visible and can be selected.
+  }
+}
 </script>
 
 <template>
-  <section id="contact" class="py-10 sm:py-14 px-6">
-    <div class="mx-auto max-w-2xl">
-      <h2 class="mb-10 text-2xl font-bold text-slate-900 dark:text-white">
-        Contact
-      </h2>
+  <section id="contact" class="wrap pt-8 pb-20 sm:pb-28">
+    <div class="rounded-3xl bg-ink px-5 py-9 text-page sm:px-12 sm:py-14">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{{ t.contact.title }}</h2>
+      <p class="mt-3 max-w-[34rem] opacity-75">{{ t.contact.text }}</p>
 
-      <div class="space-y-4">
+      <div class="mt-8 flex items-center gap-2 sm:gap-3">
         <a
           :href="`mailto:${profile.email}`"
-          class="flex items-center gap-3 text-slate-600 transition-colors hover:text-primary-500 dark:text-slate-400 dark:hover:text-primary-400"
+          class="btn bg-page text-ink hover:opacity-90 sm:text-base"
         >
-          <EnvelopeIcon class="h-5 w-5 shrink-0" />
-          <span>{{ profile.email }}</span>
+          {{ profile.email }}
         </a>
-
-        <a
-          :href="`tel:${profile.phone}`"
-          class="flex items-center gap-3 text-slate-600 transition-colors hover:text-primary-500 dark:text-slate-400 dark:hover:text-primary-400"
+        <button
+          type="button"
+          class="btn cursor-pointer border border-current/25 hover:border-current/60 max-sm:w-11 max-sm:justify-center max-sm:px-0"
+          @click="copyEmail"
         >
-          <PhoneIcon class="h-5 w-5 shrink-0" />
-          <span>{{ profile.phone }}</span>
-        </a>
-
-        <div class="flex gap-4 pt-4">
-          <a
-            :href="profile.linkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-slate-600 transition-colors hover:text-primary-500 dark:text-slate-400 dark:hover:text-primary-400"
-          >
-            LinkedIn
-          </a>
-          <a
-            :href="profile.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-slate-600 transition-colors hover:text-primary-500 dark:text-slate-400 dark:hover:text-primary-400"
-          >
-            GitHub
-          </a>
-          <a
-            :href="profile.twitter"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-medium text-slate-600 transition-colors hover:text-primary-500 dark:text-slate-400 dark:hover:text-primary-400"
-          >
-            Twitter
-          </a>
-        </div>
+          <CheckIcon v-if="copied" class="size-4" aria-hidden="true" />
+          <DocumentDuplicateIcon v-else class="size-4" aria-hidden="true" />
+          <span class="max-sm:sr-only" aria-live="polite">{{ copied ? t.contact.copied : t.contact.copy }}</span>
+        </button>
       </div>
+
+      <ul class="mt-6 grid grid-cols-[auto_auto] justify-start gap-x-8 text-sm whitespace-nowrap opacity-80 sm:flex sm:gap-x-6">
+        <li><a :href="`tel:${profile.phone}`" class="link inline-block py-2">{{ profile.phoneLabel }}</a></li>
+        <li><a :href="profile.linkedIn" class="link inline-block py-2" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a :href="profile.github" class="link inline-block py-2" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a :href="profile.x" class="link inline-block py-2" target="_blank" rel="noopener">X</a></li>
+      </ul>
     </div>
+    <p class="mt-8 text-center text-sm text-muted">© {{ BUILD_YEAR }} {{ profile.name }}</p>
   </section>
 </template>

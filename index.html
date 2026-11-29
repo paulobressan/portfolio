@@ -1,54 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Paulo Bressan - Software Engineer</title>
-    <meta name="description" content="Paulo Bressan - Software Engineer. Passionate about open source, startups, and building impactful side projects." />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Paulo Bressan - Software Engineer" />
-    <meta property="og:description" content="Software Engineer passionate about open source, startups, and building impactful side projects." />
-    <meta property="og:image" content="/og-image.png" />
-    <meta property="og:url" content="https://paulo.bressan.me/" />
-    <meta property="og:type" content="website" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Paulo Bressan - Software Engineer" />
-    <meta name="twitter:description" content="Software Engineer passionate about open source, startups, and building impactful side projects." />
-    <meta name="twitter:image" content="/og-image.png" />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SE1SD7XGH8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-SE1SD7XGH8');
-    </script>
-
-    <!-- Prevent FOUC for dark mode -->
-    <script>
-      (function() {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
+    <!--site-head-->
   </head>
-  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+  <body>
     <div id="app"></div>
-    <noscript>
-      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
-        <h1>Paulo Bressan - Software Engineer</h1>
-        <p>This site requires JavaScript to run. Please enable JavaScript in your browser settings.</p>
-      </div>
-    </noscript>
+    <!--site-noscript-->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

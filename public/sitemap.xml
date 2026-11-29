@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://paulo.bressan.me/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paulo.bressan.me/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://paulo.bressan.me/pt/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paulo.bressan.me/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paulo.bressan.me/" />
+  </url>
+  <url>
+    <loc>https://paulo.bressan.me/pt/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paulo.bressan.me/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://paulo.bressan.me/pt/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paulo.bressan.me/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paulo.bressan.me/" />
+  </url>
+  <url>
+    <loc>https://paulo.bressan.me/es/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paulo.bressan.me/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://paulo.bressan.me/pt/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paulo.bressan.me/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paulo.bressan.me/" />
+  </url>
+</urlset>

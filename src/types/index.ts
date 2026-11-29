@@ -1,38 +1,63 @@
-export interface Profile {
-  name: string;
-  title: string;
-  about: string;
-  email: string;
-  phone: string;
-  linkedIn: string;
-  github: string;
-  twitter: string;
+export type Lang = "en" | "pt" | "es";
+
+export type Track = "founder" | "engineer";
+
+export type EntryId =
+  | "kindweek"
+  | "replyos"
+  | "on-fire"
+  | "tapper"
+  | "batatais-food"
+  | "cardano-warriors"
+  | "iog"
+  | "txpipe"
+  | "luizalabs"
+  | "citel"
+  | "marispan";
+
+export type StatKey = "orders" | "customers" | "installs" | "businesses";
+
+export interface Stat {
+  key: StatKey;
+  value: number;
 }
 
-export interface Skill {
-  name: string;
-  category: "languages" | "infrastructure" | "soft";
+export interface Link {
+  label: string;
+  url: string;
 }
 
-export interface Project {
-  name: string;
-  description: string;
-  technologies: string[];
-  url?: string;
-}
-
-export interface Experience {
+/**
+ * Dates are "YYYY" when only the year is known, "YYYY-MM" or "YYYY-MM-DD"
+ * when there is more precision. No `end` means ongoing.
+ */
+export interface CareerEntry {
+  id: EntryId;
+  track: Track;
   company: string;
-  role: string;
-  startYear: number;
-  endYear?: number;
-  description: string;
-  partTime?: boolean;
+  start: string;
+  end?: string;
+  url?: string;
+  links?: Link[];
+  technologies: string[];
+  /** Path to the company logo in public/. Every founder entry has one. */
+  logo?: string;
+  /** Tile color behind a logo that is drawn in white. */
+  logoBg?: string;
+  /** Public usage numbers, founder track only. */
+  stats?: Stat[];
 }
 
-export interface Education {
+export interface Talk {
+  id: "uemg" | "ifsuldeminas" | "company-week" | "blockchain";
+  url: string;
+}
+
+export interface Course {
+  id: "mba" | "systems" | "technical";
   institution: string;
-  program: string;
   startYear: number;
   endYear: number;
 }
+
+export type SkillGroup = "code" | "infrastructure" | "blockchain" | "data";
