@@ -23,7 +23,7 @@ const jobs = career.filter((entry) => entry.track === "engineer");
       >
         <p class="pt-0.5 text-sm text-muted tabular-nums" data-allow-mismatch="text">{{ formatPeriod(entry, t.entry.since) }}</p>
         <div class="max-w-[38rem]">
-          <h3 class="font-semibold">{{ entry.company }}</h3>
+          <h3 class="font-semibold" translate="no">{{ entry.company }}</h3>
           <p class="text-sm text-muted">{{ t.entries[entry.id].role }}</p>
           <p class="mt-2 text-[0.9375rem] text-muted">{{ t.entries[entry.id].summary }}</p>
           <div class="mt-3 space-y-2">

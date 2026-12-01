@@ -46,7 +46,7 @@ function linkLabel(entry: CareerEntry) {
             :style="entry.logoBg ? { background: entry.logoBg } : undefined"
           />
           <div class="min-w-0">
-            <h3 class="leading-tight font-semibold">{{ entry.company }}</h3>
+            <h3 class="leading-tight font-semibold" translate="no">{{ entry.company }}</h3>
             <p class="mt-1 text-sm leading-snug text-muted">{{ t.entries[entry.id].role }}</p>
             <p class="mt-1 text-sm text-muted tabular-nums" data-allow-mismatch="text">{{ formatPeriod(entry, t.entry.since) }}</p>
           </div>
