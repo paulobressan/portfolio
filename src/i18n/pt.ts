@@ -90,7 +90,7 @@ export const pt: Messages = {
         "Desenhei a arquitetura que roda toda a operação, do primeiro pedido do dia à última entrega.",
         "Montei a infraestrutura por baixo dela, pronta para as noites mais movimentadas da cidade.",
         "Trabalhei nas duas pontas: nos sistemas dos bastidores e nas telas que clientes e restaurantes usam todo dia, feitas em Vue e Flutter.",
-        "Essa base já levou mais de um milhão de pedidos.",
+        "Essa base já levou mais de dois milhões de pedidos.",
       ],
     },
     "cardano-warriors": {

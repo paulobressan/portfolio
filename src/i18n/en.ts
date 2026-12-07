@@ -141,7 +141,7 @@ export const en: Messages = {
         "I designed the architecture that runs the whole operation, from the first order of the day to the last delivery.",
         "I set up the infrastructure underneath, ready for the busiest nights in town.",
         "I worked on both ends: the systems behind the scenes and the screens that customers and restaurants use every day, built in Vue and Flutter.",
-        "That foundation has carried more than a million orders.",
+        "That foundation has carried more than two million orders.",
       ],
     },
     "cardano-warriors": {

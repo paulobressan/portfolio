@@ -40,7 +40,7 @@ export const career: CareerEntry[] = [
     url: "https://www.tapper.com.br/",
     links: [{ label: "@tapperdelivery", url: "https://www.instagram.com/tapperdelivery/" }],
     stats: [
-      { key: "orders", value: 297000 },
+      { key: "orders", value: 324000 },
       { key: "customers", value: 48000 },
     ],
     technologies: ["Rust", "Node.js", "Vue", "Flutter", "Go", "Python", "PostgreSQL", "Redis", "Kong", "Docker", "AWS"],
@@ -55,7 +55,7 @@ export const career: CareerEntry[] = [
     url: "https://www.batataisfood.com.br/",
     links: [{ label: "@batataisfood", url: "https://www.instagram.com/batataisfood/" }],
     stats: [
-      { key: "orders", value: 1000000 },
+      { key: "orders", value: 2200000 },
       { key: "installs", value: 98000 },
       { key: "businesses", value: 350 },
     ],
